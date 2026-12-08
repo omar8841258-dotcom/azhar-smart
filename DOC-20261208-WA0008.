@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة عمر جمال | 2 ثانوي أزهر علمي</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{--p:#0f766e;--pd:#115e59;--s:#f59e0b;--bg:#f0fdfa;--c:#ffffff;--t:#1e293b;--m:#64748b;--cb:#dcfce7;--cbr:#22c55e;--ct:#15803d;--wb:#fee2e2;--wbr:#ef4444;--wt:#b91c1c;--br:#e2e8f0}
+body.dark{--bg:#0f172a;--c:#1e293b;--t:#f8fafc;--m:#94a3b8;--br:#334155;--cb:rgba(34,197,94,.15);--ct:#4ade80;--wb:rgba(239,68,68,.15);--wt:#f87171}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+body{background:var(--bg);color:var(--t);min-height:100vh;display:flex;flex-direction:column;align-items:center;transition:.3s;padding-bottom:80px}
+header{width:100%;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;padding:18px 25px;box-shadow:0 4px 15px rgba(0,0,0,.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.dev-badge{background:rgba(245,158,11,.25);border:1px solid #fbbf24;color:#fef3c7;padding:4px 14px;border-radius:20px;font-family:'Aref Ruqaa',serif;font-size:1.15rem;display:inline-block;margin-top:4px}
+.btn-top{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);color:#fff;padding:7px 14px;border-radius:8px;cursor:pointer;font-weight:700}
+.container{width:95%;max-width:820px;margin-top:25px}
+.card{background:var(--c);border-radius:16px;padding:28px;box-shadow:0 10px 25px rgba(0,0,0,.05);border:1px solid var(--br)}
+.subjects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:20px 0}
+.sub-card{background:var(--bg);border:2px solid var(--br);padding:18px;border-radius:14px;cursor:pointer;text-align:center;transition:.2s}
+.sub-card:hover,.sub-card.active{border-color:var(--p);background:rgba(15,118,110,.08);transform:translateY(-3px)}
+.sub-card h3{font-size:1.15rem;color:var(--p);margin-bottom:5px}
+body.dark .sub-card h3{color:#2dd4bf}
+.btn-main{background:var(--p);color:#fff;border:none;padding:13px 32px;font-size:1.05rem;font-weight:700;border-radius:12px;cursor:pointer;width:100%;margin-top:10px;box-shadow:0 4px 12px rgba(15,118,110,.3)}
+input.name-input{width:100%;padding:12px 16px;border-radius:10px;border:2px solid var(--br);background:var(--bg);color:var(--t);font-size:1rem;margin-bottom:15px;outline:none}
+.q-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.tag{background:var(--p);color:#fff;padding:4px 12px;border-radius:8px;font-size:.85rem;font-weight:700}
+.p-bar-bg{width:100%;height:9px;background:var(--br);border-radius:10px;overflow:hidden;margin-bottom:22px}
+.p-bar{height:100%;background:linear-gradient(90deg,var(--p),var(--s));width:0%;transition:.4s}
+.q-text{font-size:1.2rem;font-weight:700;line-height:1.6;margin-bottom:18px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{background:var(--bg);border:2px solid var(--br);color:var(--t);padding:14px 18px;border-radius:12px;text-align:right;font-size:1rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:12px;transition:.2s}
+.opt.correct{background:var(--cb);border-color:var(--cbr);color:var(--ct)}
+.opt.wrong{background:var(--wb);border-color:var(--wbr);color:var(--wt)}
+.ltr{width:28px;height:28px;border-radius:50%;background:var(--c);border:1px solid var(--br);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex-shrink:0}
+.exp{margin-top:18px;padding:15px;border-radius:12px;background:#fffbeb;border-right:5px solid var(--s);color:#78350f;display:none;font-size:.95rem}
+body.dark .exp{background:rgba(245,158,11,.12);color:#fcd34d}
+.hidden{display:none!important}
+.ai-fab{position:fixed;bottom:20px;left:20px;background:linear-gradient(135deg,#0f766e,#0284c7);color:#fff;border:none;padding:13px 20px;border-radius:50px;font-weight:700;font-size:.95rem;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:999}
+.ai-modal{position:fixed;bottom:80px;left:20px;width:92%;max-width:400px;background:var(--c);border:2px solid var(--p);border-radius:16px;box-shadow:0 15px 35px rgba(0,0,0,.25);z-index:1000;overflow:hidden;display:none;flex-direction:column}
+.ai-head{background:var(--p);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.ai-body{padding:15px;max-height:320px;overflow-y:auto;font-size:.92rem;line-height:1.6}
+.ai-select{width:100%;padding:9px;border-radius:8px;border:1px solid var(--br);background:var(--bg);color:var(--t);margin-bottom:10px;font-weight:600}
+.ai-result{background:var(--bg);padding:12px;border-radius:10px;border-right:4px solid var(--s);white-space:pre-line}
+.watermark{text-align:center;margin-top:25px;font-family:'Aref Ruqaa',serif;font-size:1.1rem;color:var(--m)}
+</style>
+</head>
+<body>
+<header>
+    <div>
+        <h1 style="font-size:1.35rem;font-weight:800">🕌 منصة اختبارات 2 ثانوي أزهر (علمي)</h1>
+        <span class="dev-badge">✨ إعداد وتطوير: عمر جمال</span>
+    </div>
+    <button class="btn-top" onclick="document.body.classList.toggle('dark')">🌙 المظهر</button>
+</header>
+
+<div class="container">
+    <div class="card" id="home-screen">
+        <h2 style="color:var(--p);margin-bottom:8px">أهلاً بك في منصة المراجعة الذكية</h2>
+        <p style="color:var(--m);margin-bottom:18px;font-size:.95rem">أسئلة من صميم كتاب المعهد • ترتيب عشوائي متجدد • شهادة تفوق للمقفلين</p>
+        <input type="text" id="student-name" class="name-input" placeholder="اكتب اسمك هنا ليظهر في شهادة التفوق...">
+        <p style="font-weight:700;margin-bottom:8px">اختر المادة لبدء الاختبار العشوائي:</p>
+        <div class="subjects-grid" id="subjects-grid"></div>
+        <button class="btn-main" onclick="startExam()">ابدأ الاختبار الآن 🚀</button>
+    </div>
+
+    <div class="card hidden" id="quiz-screen">
+        <div class="q-head">
+            <span class="tag" id="q-sub">المادة</span>
+            <span style="font-weight:700;color:var(--m)">سؤال <span id="q-num">1</span> / <span id="q-tot">10</span> | الدرجة: <span id="q-score">0</span></span>
+        </div>
+        <div class="p-bar-bg"><div class="p-bar" id="p-bar"></div></div>
+        <div class="q-text" id="q-text"></div>
+        <div class="opts" id="opts-box"></div>
+        <div class="exp" id="exp-box"><strong>💡 الإجابة النموذجية والتعليل (كتاب المعهد):</strong><div id="exp-text"></div></div>
+        <button class="btn-main hidden" id="next-btn" onclick="nextQ()">السؤال التالي ⬅️</button>
+    </div>
+
+    <div class="card hidden" id="res-screen" style="text-align:center">
+        <div id="gold-cert" class="hidden" style="border:6px double #d97706;background:linear-gradient(135deg,#fffbeb,#fef3c7);color:#78350f;padding:25px;border-radius:14px;margin-bottom:20px;box-shadow:0 10px 25px rgba(217,119,6,.2)">
+            <div style="font-size:2.5rem;margin-bottom:5px">🏆</div>
+            <h2 style="font-family:'Aref Ruqaa',serif;font-size:2rem;color:#b45309;margin-bottom:8px">شهادة تفوق وتقدير</h2>
+            <p style="font-size:1rem;font-weight:700">تُمنح هذه الشهادة للطالب المتفوق:</p>
+            <h3 id="gold-student-name" style="font-size:1.7rem;color:#0f766e;margin:10px 0;border-bottom:2px dashed #d97706;display:inline-block;padding:0 20px 5px"></h3>
+            <p style="font-size:1.05rem;font-weight:700;margin-top:8px">لحصوله على الدرجة النهائية (<span id="gold-score"></span>) في اختبار:</p>
+            <p id="gold-subject" style="font-size:1.2rem;font-weight:800;color:#b45309;margin:5px 0 15px"></p>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:12px;border-top:1px solid rgba(180,83,9,.2);font-size:.9rem">
+                <span>📅 العام الدراسي: 2026 / 2027</span>
+                <span style="font-family:'Aref Ruqaa',serif;font-size:1.25rem;color:#0f766e">توقيع المطور: عمر جمال</span>
+            </div>
+        </div>
+        <div id="normal-res">
+            <span class="tag" style="background:var(--s);color:#000">نتيجة الاختبار</span>
+            <h2 id="cert-name" style="margin:15px 0 5px;color:var(--p)">الطالب المجتهد</h2>
+            <p id="cert-sub" style="color:var(--m);font-weight:700"></p>
+            <div style="font-size:2.8rem;font-weight:800;margin:20px 0;color:var(--p)"><span id="final-sc">0</span> / <span id="final-tot">0</span></div>
+            <p id="cert-msg" style="font-weight:700;margin-bottom:20px"></p>
+        </div>
+        <button id="print-btn" class="btn-main hidden" style="background:#d97706;margin-bottom:10px" onclick="window.print()">🖨️ حفظ أو طباعة الشهادة (PDF)</button>
+        <button class="btn-main" onclick="location.reload()">اختيار مادة أخرى أو إعادة الاختبار 🔄</button>
+    </div>
+
+    <div class="watermark">جميع الحقوق محفوظة © تطوير: عمر جمال • منهج الأزهر الشريف 2026/2027</div>
+</div>
+
+<button class="ai-fab" onclick="toggleAI()">🤖 المساعد الذكي (تلخيص الدروس)</button>
+<div class="ai-modal" id="ai-modal">
+    <div class="ai-head"><span>🤖 مساعد المراجعة الذكي</span><span style="cursor:pointer" onclick="toggleAI()">✖</span></div>
+    <div class="ai-body">
+        <p style="margin-bottom:8px;font-weight:700">اختر الدرس الذي تريد تلخيصه فوراً:</p>
+        <select class="ai-select" id="ai-topic" onchange="showSummary()">
+            <option value="">-- اختر الدرس من المنهج --</option>
+            <option value="siyam">الفقه: ملخص كتاب الصيام</option>
+            <option value="hajj">الفقه: ملخص الحج والعمرة (حتى سنن الطواف)</option>
+            <option value="buyu">الفقه: البيوع والربا والخيارات</option>
+            <option value="muamalat">الفقه: السلم والرهن والضمان والشركة والوكالة والغصب</option>
+            <option value="tawheed">التوحيد: خلق أفعال العباد والرؤية والنبوة</option>
+            <option value="tafseer">التفسير: أهم معاني سور (الملك، القلم، الحاقة)</option>
+            <option value="physics">الفيزياء: قوانين القياس والحركة والموائع والغازات</option>
+            <option value="chem">الكيمياء: قوانين المول وبنية الذرة وتدرج الخواص</option>
+        </select>
+        <div class="ai-result" id="ai-result">اختر أي درس من القائمة بالأعلى وسأعطيك "الزتونة" الخاصة به في ثوانٍ!</div>
+    </div>
+</div>
+<script>
+const db = {
+    "الفقه الشافعي": [
+        {q:"حكم صيام يوم الشك (الثلاثين من شعبان) بنية الفرض احتياطاً:",o:["حرام ولا يصح","مكروه تنزيهاً","جائز","مستحب"],c:0,e:"حرام ولا يصح لحديث عمار بن ياسر: (من صام اليوم الذي يشك فيه فقد عصى أبا القاسم ﷺ) إلا إذا وافق عادة له."},
+        {q:"إذا جامع الصائم في نهار رمضان عامداً مختاراً عالماً بالتحريم تجب الكفارة على:",o:["الزوج فقط دون الزوجة","الزوج والزوجة معاً","الزوجة فقط","لا كفارة وعليهما القضاء"],c:0,e:"تجب الكفارة العظمى على الزوج فقط لأن النبي ﷺ أمر الواطئ بالكفارة ولم يأمر زوجته."},
+        {q:"أفطرت الحامل أو المرضع خوفاً على ولدها فقط، يجب عليها:",o:["القضاء والفدية معاً","القضاء فقط","الفدية فقط","الكفارة العظمى"],c:0,e:"يجب عليها القضاء والفدية (مد من طعام عن كل يوم) لقول ابن عباس في تفسير الآية: (وعلى الذين يطيقونه فدية طعام مسكين)."},
+        {q:"الفرق بين أركان الحج وأركان العمرة هو:",o:["الوقوف بعرفة","طواف الإفاضة","السعي بين الصفا والمروة","الحلق أو التقصير"],c:0,e:"أركان الحج 6 وأركان العمرة 5؛ تزيد أركان الحج بالوقوف بعرفة."},
+        {q:"حكم استلام وتقبيل الركن اليماني أثناء الطواف:",o:["يُسن استلامه باليد ولا يُسن تقبيله","يُسن استلامه وتقبيله كالحجر الأسود","يُكره استلامه","يجب تقبيله"],c:0,e:"يُسن استلام الحجر الأسود وتقبيله، أما الركن اليماني فيُستلم باليد فقط ولا يُسن تقبيله."},
+        {q:"عند بيع الذهب بالفضة (اختلف الجنس واتحدت العلة) يُشترط:",o:["الحلول والتقابض ويجوز التفاضل","التماثل والحلول والتقابض","التماثل فقط","يجوز بلا شروط"],c:0,e:"إذا اختلف الجنس واتحدت العلة جاز التفاضل ويشترط شرطان: الحلول والتقابض في مجلس العقد."},
+        {q:"أقصى مدة يجوز اشتراطها في خيار الشرط عند الشافعية:",o:["ثلاثة أيام","يوم وليلة","أسبوع","مفتوحة"],c:0,e:"يجوز اشتراط الخيار بشرط ألا تزيد مدته على ثلاثة أيام وتُحسب من حين العقد."},
+        {q:"يد المرتهن على العين المرهونة عنده:",o:["يد أمانة لا يضمن إلا بالتعدي أو التقصير","يد ضمان مطلقاً","يد غصب","يد ملكية"],c:0,e:"الرهن أمانة في يد المرتهن فلا يضمنه إلا بالتعدي، وإذا ادعى التلف بلا تفريط صُدق بيمينه."},
+        {q:"يشترط لصحة شركة العِنان أن يكون الربح والخسران بين الشريكين:",o:["على قدر المالين","بالتساوي دائماً","حسب الاتفاق مطلقاً","للعامل فقط"],c:0,e:"يشترط أن يكون الربح والخسران على قدر المالين."},
+        {q:"إذا تلف المغصوب في يد الغاصب ولو بآفة سماوية:",o:["يضمن مثله أو قيمته مطلقاً","لا شيء عليه","يدفع نصف قيمته","يستغفر الله فقط"],c:0,e:"يد الغاصب يد ضمان فيضمن المغصوب مطلقاً ولو بآفة سماوية."}
+    ],
+    "التوحيد والفرق": [
+        {q:"مذهب أهل السنة والجماعة (الأشاعرة والماتريدية) في أفعال العباد الاختيارية:",o:["أنها مخلوقة لله تعالى وللعبد فيها الكسب","يخلقها العبد مستقلاً بقدرته","العبد مجبور كالريشة في الهواء","لا علاقة لله بها"],c:0,e:"أفعال العباد الاختيارية مخلوقة لله تعالى إيجاداً، وللعبد فيها الكسب والاختيار."},
+        {q:"من أنكر إمكان رؤية المؤمنين لله تعالى في الآخرة:",o:["المعتزلة","أهل السنة والجماعة","الماتريدية","المرجئة"],c:0,e:"أنكر المعتزلة رؤية الله في الآخرة وأوّلوا الآيات، بينما أثبتها أهل السنة بلا كيف ولا جهة."},
+        {q:"الفرق بين النبي والرسول عند جمهور العلماء:",o:["الرسول أُمر بالتبليغ والنبي لم يُؤمر بالتبليغ","النبي أعم من الرسول ولا فرق","النبي يوحى إليه بكتاب والرسول لا","لا يوجد فرق"],c:0,e:"الرسول إنسان حر أوحي إليه بشرع وأُمر بتبليغه، والنبي لم يُؤمر بتبليغه."},
+        {q:"مؤسس فرقة المعتزلة هو:",o:["واصل بن عطاء","أبو منصور الماتريدي","أبو الحسن الأشعري","نافع بن الأزرق"],c:0,e:"هو واصل بن عطاء عندما اعتزل مجلس الحسن البصري في مسألة مرتكب الكبيرة."},
+        {q:"حكم مرتكب الكبيرة عند الخوارج:",o:["كافر مخلد في النار","في منزلة بين المنزلتين","مؤمن عاصٍ تحت المشيئة","لا يضره ذنب"],c:0,e:"غلت الخوارج فحكموا بكفر مرتكب الكبيرة وخلوده في النار."}
+    ],
+    "التفسير والحديث": [
+        {q:"معنى قوله تعالى في سورة الملك (تَفَاوُتٍ):",o:["اختلاف واضطراب وعدم تناسب","ارتفاع وعلو","ظلام دامس","شقوق وفطور"],c:0,e:"أي ما ترى في خلق الرحمن من اختلاف واضطراب وعدم تناسب."},
+        {q:"معنى (الحاقة) في سورة الحاقة:",o:["الساعة التي يتحقق فيها الوعد والوعيد","الريح الشديدة","الجنة","الجبال الراسية"],c:0,e:"الحاقة اسم من أسماء يوم القيامة لأنها تحق فيها الأمور وتنكشف الحقائق."},
+        {q:"الأحاديث المطلوب حفظها نصاً في منهج الحديث للترم الأول هي أرقام:",o:["(1، 5، 8، 10)","(1، 2، 3، 4)","(2، 4، 6، 8)","جميع الأحاديث"],c:0,e:"وفق نشرة قطاع المعاهد الأزهرية، الأحاديث المقررة للحفظ هي أرقام (1، 5، 8، 10) فقط."},
+        {q:"في حديث (من غشنا فليس منا) المراد بقوله (فليس منا):",o:["ليس على هدينا وسنتنا وطريقتنا","خارج من الملة كافر","لا يصلي معنا","ليس من قريش"],c:0,e:"أي ليس متبعاً لهدينا وسنتنا الكاملة، وهو للزجر والتغليظ."}
+    ],
+    "الفيزياء والكيمياء": [
+        {q:"صيغة أبعاد السرعة في النظام الدولي هي:",o:["LT⁻¹","LT⁻²","MLT⁻²","L²T⁻¹"],c:0,e:"السرعة = المسافة / الزمن، فتكون صيغة أبعادها LT⁻¹."},
+        {q:"ينص قانون بويل على أنه عند ثبوت درجة الحرارة يتناسب حجم الغاز:",o:["عكسياً مع ضغطه","طردياً مع ضغطه","طردياً مع مربع ضغطه","لا يتأثر"],c:0,e:"قانون بويل: P₁V₁ = P₂V₂ عند ثبوت درجة الحرارة."},
+        {q:"عدد الجزيئات في 2 مول من غاز الأكسجين O₂ يساوي:",o:["ضعف عدد أفوجادرو","نصف عدد أفوجادرو","عدد أفوجادرو","ربع عدد أفوجادرو"],c:0,e:"عدد الجزيئات = عدد المولات × عدد أفوجادرو."},
+        {q:"أكبر عناصر الجدول الدوري سالبية كهربية هو عنصر:",o:["الفلور (F)","السيزيوم (Cs)","الأكسجين (O)","الكلور (Cl)"],c:0,e:"الفلور (F) هو أعلى العناصر سالبية كهربية (4.0) لصغر نصف قطره."}
+    ]
+};
+const summaries = {
+    siyam: "📌 ملخص كتاب الصيام:\n• أركانه (3): النية، الإمساك عن المفطرات، الصائم.\n• شروط الوجوب (4): الإسلام، البلوغ، العقل، القدرة.\n• الجماع عمداً في رمضان: القضاء والكفارة العظمى على الزوج فقط.\n• الحامل والمرضع: خافتا على أنفسهما (قضاء فقط) | خافتا على الولد فقط (قضاء + فدية).",
+    hajj: "📌 ملخص الحج والعمرة:\n• أركان الحج (6): الإحرام، الوقوف بعرفة، طواف الإفاضة، السعي، الحلق/التقصير، الترتيب. (العمرة 5 بدون عرفة).\n• وقت عرفة: من زوال شمس 9 ذي الحجة لفجر يوم النحر.\n• ميقات أهل مصر: الجُحْفة.\n• سنن الطواف: تقبيل الحجر الأسود، واستلام الركن اليماني باليد دون تقبيل.",
+    buyu: "📌 ملخص البيوع والربا والخيارات:\n• بيع العين الغائبة التي لم تُشاهد: باطل للغرر.\n• قواعد الربا: اتحد الجنس (التماثل + الحلول + التقابض) | اختلف الجنس واتحدت العلة (الحلول + التقابض) | اختلفت العلة (جائز بلا شروط).\n• خيار الشرط: أقصى مدة 3 أيام. خيار العيب: على الفور.",
+    muamalat: "📌 ملخص باقي المعاملات:\n• السلم: تسليم رأس المال في مجلس العقد.\n• الرهن: أمانة في يد المرتهن، والقول قوله بيمينه.\n• الضمان: مطالبة الضامن أو الأصيل.\n• الشركة: الربح والخسارة على قدر المالين.\n• الوكالة: لا تصح في الصلاة والصوم.\n• الغصب: الرد فوراً وضمان التلف ولو بآفة سماوية.",
+    tawheed: "📌 ملخص التوحيد والفرق:\n• أفعال العباد: مخلوقة لله وللعبد الكسب (أهل السنة) | يخلقها العبد (المعتزلة).\n• رؤية الله: واقعة في الآخرة لأهل السنة، وأنكرها المعتزلة.\n• الرسول: أُمر بالتبليغ، والنبي: لم يُؤمر بالتبليغ.\n• الخوارج: يكفّرون مرتكب الكبيرة.",
+    tafseer: "📌 ملخص التفسير:\n• سورة الملك: (تفاوت) اختلاف واضطراب | (فطور) شقوق.\n• سورة القلم: (غير ممنون) غير مقطوع | (تدهن) تلين وتصانع.\n• سورة الحاقة: (الحاقة) يوم القيامة | (صرصر) شديدة البرد.",
+    physics: "📌 قوانين الفيزياء:\n• معادلات الحركة: v_f = v_i + at | d = v_i t + ½ a t²\n• القوة: F = m.a | الاستمرارية: A₁v₁ = A₂v₂ | بويل: P₁V₁ = P₂V₂.",
+    chem: "📌 ملخص الكيمياء:\n• عدد المولات = الكتلة / الكتلة المولية = عدد الجزيئات / 6.02×10²³.\n• في الدورة: يقل نصف القطر ويزداد جهد التأين والسالبية."
+};
+
+let selectedSub = "الفقه الشافعي", currentQs = [], idx = 0, score = 0, locked = false;
+const grid = document.getElementById('subjects-grid');
+Object.keys(db).forEach((sub, i) => {
+    const div = document.createElement('div');
+    div.className = 'sub-card' + (i === 0 ? ' active' : '');
+    div.innerHTML = `<h3>${sub}</h3><small style="color:var(--m)">${db[sub].length} أسئلة عشوائية</small>`;
+    div.onclick = () => { document.querySelectorAll('.sub-card').forEach(c => c.classList.remove('active')); div.classList.add('active'); selectedSub = sub; };
+    grid.appendChild(div);
+});
+
+function shuffle(arr) { return arr.map(v => ({ v, sort: Math.random() })).sort((a, b) => a.sort - b.sort).map(({ v }) => v); }
+
+function startExam() {
+    currentQs = shuffle(db[selectedSub]).map(item => {
+        const correctText = item.o[item.c], shuffledOpts = shuffle(item.o);
+        return { q: item.q, o: shuffledOpts, c: shuffledOpts.indexOf(correctText), e: item.e };
+    });
+    idx = 0; score = 0;
+    document.getElementById('home-screen').classList.add('hidden');
+    document.getElementById('quiz-screen').classList.remove('hidden');
+    document.getElementById('q-sub').textContent = selectedSub;
+    document.getElementById('q-tot').textContent = currentQs.length;
+    renderQ();
+}
+
+function renderQ() {
+    locked = false;
+    const item = currentQs[idx];
+    document.getElementById('q-num').textContent = idx + 1;
+    document.getElementById('q-score').textContent = score;
+    document.getElementById('p-bar').style.width = `${(idx / currentQs.length) * 100}%`;
+    document.getElementById('q-text').textContent = `${idx + 1}. ${item.q}`;
+    const box = document.getElementById('opts-box'); box.innerHTML = '';
+    const letters = ['أ', 'ب', 'ج', 'د'];
+    item.o.forEach((opt, i) => {
+        const btn = document.createElement('button'); btn.className = 'opt';
+        btn.innerHTML = `<span class="ltr">${letters[i]}</span><span>${opt}</span>`;
+        btn.onclick = () => checkAns(i, btn);
+        box.appendChild(btn);
+    });
+    document.getElementById('exp-box').style.display = 'none';
+    document.getElementById('next-btn').classList.add('hidden');
+}
+
+function checkAns(i, btn) {
+    if (locked) return; locked = true;
+    const item = currentQs[idx], btns = document.querySelectorAll('.opt');
+    btns.forEach(b => b.disabled = true);
+    if (i === item.c) { btn.classList.add('correct'); score++; document.getElementById('q-score').textContent = score; }
+    else { btn.classList.add('wrong'); btns[item.c].classList.add('correct'); }
+    document.getElementById('exp-text').textContent = item.e;
+    document.getElementById('exp-box').style.display = 'block';
+    const nb = document.getElementById('next-btn'); nb.classList.remove('hidden');
+    nb.textContent = idx === currentQs.length - 1 ? 'عرض الشهادة والنتيجة 🏆' : 'السؤال التالي ⬅️';
+}
+
+function nextQ() {
+    idx++;
+    if (idx < currentQs.length) renderQ();
+    else {
+        document.getElementById('quiz-screen').classList.add('hidden');
+        document.getElementById('res-screen').classList.remove('hidden');
+        const stName = document.getElementById('student-name').value.trim() || "طالب الأزهر المتفوق";
+        if (score === currentQs.length) {
+            document.getElementById('normal-res').classList.add('hidden');
+            document.getElementById('gold-cert').classList.remove('hidden');
+            document.getElementById('print-btn').classList.remove('hidden');
+            document.getElementById('gold-student-name').textContent = stName;
+            document.getElementById('gold-score').textContent = `${score} من ${currentQs.length}`;
+            document.getElementById('gold-subject').textContent = selectedSub;
+        } else {
+            document.getElementById('gold-cert').classList.add('hidden');
+            document.getElementById('print-btn').classList.add('hidden');
+            document.getElementById('normal-res').classList.remove('hidden');
+            document.getElementById('cert-name').textContent = stName;
+            document.getElementById('cert-sub').textContent = `مادة: ${selectedSub}`;
+            document.getElementById('final-sc').textContent = score;
+            document.getElementById('final-tot').textContent = currentQs.length;
+            document.getElementById('cert-msg').textContent = "اقتربت جداً! أعد الاختبار وقفل الدرجة النهائية لتحصل على الشهادة الذهبية بتوقيع عمر جمال 🏆";
+        }
+    }
+}
+
+function toggleAI() { const m = document.getElementById('ai-modal'); m.style.display = m.style.display === 'flex' ? 'none' : 'flex'; }
+function showSummary() { const val = document.getElementById('ai-topic').value; document.getElementById('ai-result').textContent = val ? summaries[val] : "اختر أي درس من القائمة بالأعلى وسأعطيك ملخصه فوراً!"; }
+</script>
+</body>
+</html>
