@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد يا رحاب 🤍🦋</title>
+    <!-- مكتبة الألعاب النارية -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            font-family: 'Tahoma', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .falling-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 10;
+            display: none;
+        }
+
+        .floating-element {
+            position: absolute;
+            top: -50px;
+            animation: fallDown 3s linear infinite;
+            opacity: 0.9;
+        }
+
+        @keyframes fallDown {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0.2; }
+        }
+
+        /* تصميم المدافع الكبيرة على اليمين واليسار */
+        .cannon {
+            position: fixed;
+            bottom: 20px;
+            font-size: 70px;
+            z-index: 20;
+            display: none;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+        }
+
+        #cannon-left {
+            left: 20px;
+        }
+
+        #cannon-right {
+            right: 20px;
+            transform: scaleX(-1);
+        }
+
+        @keyframes shakeCannon {
+            0% { transform: translateY(0) rotate(0deg); }
+            20% { transform: translateY(-15px) rotate(-10deg) scale(1.1); }
+            40% { transform: translateY(5px) rotate(10deg) scale(0.95); }
+            60% { transform: translateY(-10px) rotate(-5deg) scale(1.05); }
+            80% { transform: translateY(0) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        .shake {
+            animation: shakeCannon 0.4s ease infinite;
+        }
+
+        #welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 0.8s ease;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .open-btn {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            font-size: 19px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 117, 140, 0.5);
+            animation: pulseBtn 2s infinite;
+        }
+
+        @keyframes pulseBtn {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .card {
+            position: relative;
+            z-index: 5;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 650px;
+            width: 90%;
+            margin: 40px 0;
+            display: none;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card img {
+            width: 100%;
+            max-height: 320px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .title-main { font-size: 26px; color: #ffb6c1; margin-bottom: 5px; font-weight: bold; }
+        .name-style { font-size: 32px; color: #ffffff; margin-bottom: 25px; letter-spacing: 2px; font-family: 'Georgia', serif; }
+
+        /* مشغل الصوت المدمج بداخل الكارت بشكل مرتب */
+        .audio-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 12px;
+            border-radius: 15px;
+            border: 1px dashed rgba(255, 182, 193, 0.5);
+        }
+
+        .audio-container p {
+            margin: 0 0 8px 0;
+            font-size: 13px;
+            color: #ffdfba;
+        }
+
+        .message-content {
+            font-size: 16px;
+            line-height: 2.3;
+            color: #f1f1f1;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px dashed rgba(255, 182, 193, 0.5);
+        }
+
+        .decorated-line { margin: 12px 0; padding: 5px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .highlight-gold { color: #ffd700; font-weight: bold; }
+        .highlight-pink { color: #ff94b8; font-weight: bold; }
+        .footer-note { margin-top: 25px; font-size: 15px; color: #ffdfba; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <!-- المدافع الكبيرة على اليمين واليسار -->
+    <div id="cannon-left" class="cannon">🎉</div>
+    <div id="cannon-right" class="cannon">🎉</div>
+
+    <div id="welcome-screen">
+        <h2 style="color: #ffb6c1; margin-bottom: 15px; font-size: 26px;">لديكِ مفاجأة مميزة يا رحاب! 🎁</h2>
+        <p style="color: #ccc; margin-bottom: 25px; font-size: 14px;">اضدطي الزر أدناه لفتح الهدية وبدء الاحتفال ✨</p>
+        <button class="open-btn" onclick="startCelebration()">اضغطي هنا لفتح المفاجأة 🎶</button>
+    </div>
+
+    <div class="falling-container" id="fallingContainer"></div>
+
+    <div class="card" id="mainCard">
+        <img src="https://i.ibb.co/mCyXrvdw/FB-IMG-1791316359573.jpg" alt="صورة عيد ميلاد رحاب">
+        
+        <div class="title-main">عيد ميلاد سعيد صديقتي 🦋🤍</div>
+        <div class="name-style"> ℛℯ𝒽𝒶𝒷🎂🦋</div>
+
+        <!-- مشغل الصوت لضمان عمل الأغنية بلمسة زر واضحة -->
+        <div class="audio-container">
+            <p>🎶 اضغطي تشغيل للاستماع لأغنية عيد الميلاد 🎶</p>
+            <iframe width="100%" height="45" src="https://vocaroo.com/embed/1rzvyAmbH7UG?autoplay=0" frameborder="0" allow="autoplay"></iframe>
+        </div>
+
+        <div class="message-content">
+            <div class="decorated-line">🦋✨ اللَّـهُمَ اجعلها سنة خيرًا لها وبِــداية أجمل لأقدارها وحقق لها كل ما يتمناهُ قلبها .. 💙 ✨🦋</div>
+            <div class="decorated-line">🌸🍃 كل عام وأنتِ بألف خير وسعادة وراحة بال، كُل عَام وسِنينك اجمّل واحـَلى 🤲 🍃🌸</div>
+            <div class="decorated-line">🌹 كل عبارات الحب لا تكفيكِ، ولا اقتباس ينصفكِ ولا نص يكفي للحديث عنك فنعم الأخت انت 🌹</div>
+            <div class="decorated-line highlight-pink">✨♥️ عيد ميلاد صديقتي و اختي رحاب ♥️✨</div>
+            <div class="decorated-line">💫 اليوم ... من اجمل اللحظاااات ... من اجمل الكلمات ... تهنئة عيد ميلاد صديقتي الغالية 🌚 العزيزة على القلب 🤗 رفيقة الدرب 🙃 القلب الحنون 🥰 💫</div>
+            <div class="decorated-line highlight-gold">🌟 اليوم ازدادت عاما ولم يزد عمرها إلا جمالا وجمالا 💓💓 🌟</div>
+            <div class="decorated-line">🎂🕯️ عيد ميلاد سعيد ياغالية رحوبه رحوبه رحوبه ❤💥🎉♥️🎂</div>
+            <div class="decorated-line">🎉🎈🎈🎀🎀🎂🎂🌹🌹🎉🎉🎊🎊🎊 عيد ميلاد سعيد ❤️</div>
+            <div class="decorated-line highlight-gold">👑🌸 ڪــــــل ؏ــــــــام وانـــتـــ بــــالـــف خـــيــڕ عيد ميلاد صديقتي الغالية 🌸👑</div>
+            <div class="decorated-line" style="border-bottom: none;">🤲♥ " اللهم اسعد قلبها وابعد عنها كل سوء واكتب لها من خيرك " ♥️🤲</div>
+        </div>
+
+        <div class="footer-note">✨ كل عام وأنتِ مصدر النور والسعادة لنا جميعاً ✨</div>
+    </div>
+
+    <script>
+        function startCelebration() {
+            const welcomeScreen = document.getElementById('welcome-screen');
+            welcomeScreen.style.opacity = '0';
+            setTimeout(() => {
+                welcomeScreen.style.display = 'none';
+            }, 800);
+
+            const mainCard = document.getElementById('mainCard');
+            mainCard.style.display = 'block';
+
+            const fallingContainer = document.getElementById('fallingContainer');
+            fallingContainer.style.display = 'block';
+
+            const cannonLeft = document.getElementById('cannon-left');
+            const cannonRight = document.getElementById('cannon-right');
+            cannonLeft.style.display = 'block';
+            cannonRight.style.display = 'block';
+            cannonLeft.classList.add('shake');
+            cannonRight.classList.add('shake');
+
+            setTimeout(() => {
+                cannonLeft.classList.remove('shake');
+                cannonRight.classList.remove('shake');
+            }, 6000);
+
+            var duration = 6 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 45, spread: 360, ticks: 120, zIndex: 1000 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+                var particleCount = 120 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: 0.1, y: 0.85 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: 0.9, y: 0.85 } }));
+                confetti(Object.assign({}, defaults, { particleCount: particleCount / 2, origin: { x: randomInRange(0.2, 0.8), y: Math.random() - 0.2 } }));
+            }, 120);
+
+            const symbols = ['🎂', '🤍', '🦋', '🎉', '🎈', '✨', '🌹', '💥', '❤️️', '🍰'];
+            
+            function createFallingItem() {
+                const item = document.createElement('div');
+                item.classList.add('floating-element');
+                item.style.fontSize = (Math.random() * 25 + 25) + 'px'; 
+                // توزيع القلوب والشماريخ في منتصف الشاشة وتغطية الكارت بالكامل
+                item.style.left = (Math.random() * 85 + 8) + 'vw';
+                item.style.animationDuration = (Math.random() * 1.5 + 2) + 's';
+                item.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                
+                fallingContainer.appendChild(item);
+
+                setTimeout(() => {
+                    item.remove();
+                }, 4000);
+            }
+
+            setInterval(createFallingItem, 60);
+        }
+    </script>
+
+</body>
+</html>
